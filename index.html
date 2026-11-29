@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mis XV Años · Valentina</title>
+<meta name="theme-color" content="#9B3B62">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="locked">
+
+<!-- ====== PORTADA: SOBRE DE XV AÑOS CON LISTÓN Y SELLO ====== -->
+<div class="cover" id="cover">
+  <div class="env-stage">
+    <div class="env-wrapper" id="envWrapper">
+      <div class="env-flap"></div>
+
+      <div class="env-body">
+        <div class="env-liner-top"></div>
+        <div class="env-content">
+          <span class="env-kicker">MIS XV AÑOS</span>
+          <h2 class="env-names">Valentina</h2>
+          <p class="env-sub">Toca el sello del listón para abrir</p>
+        </div>
+      </div>
+
+      <div class="ribbon-system" id="ribbonSystem">
+        <div class="ribbon-wing left"></div>
+        <div class="ribbon-wing right"></div>
+
+        <div class="ribbon-bow" aria-hidden="true">
+          <span class="bow-loop left"></span>
+          <span class="bow-loop right"></span>
+          <span class="bow-tail left"></span>
+          <span class="bow-tail right"></span>
+        </div>
+
+        <button class="seal-btn pulse" id="open" type="button" aria-label="Abrir invitación de XV años">
+          <span class="seal-ring">
+            <span class="seal-mono">XV</span>
+            <span class="seal-label">ABRIR</span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <p class="stage-note">♪ Toca el sello para desatar el listón y abrir con música</p>
+  </div>
+</div>
+
+<!-- BOTÓN FLOTANTE DE MÚSICA -->
+<button class="mbtn on" id="mbtn" type="button" aria-label="Música">
+  <svg class="onn" viewBox="0 0 24 24"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.4l8-1.6v7.5a3.5 3.5 0 1 0 2 3.2V3.9z"/></svg>
+  <svg class="off" viewBox="0 0 24 24"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.4l8-1.6v7.5a3.5 3.5 0 1 0 2 3.2V3.9z" opacity=".5"/><path d="M3 3l18 18" stroke="#fff" stroke-width="2"/></svg>
+</button>
+
+<!-- ====== INVITACIÓN DE XV AÑOS DESPLEGADA ====== -->
+<main class="page">
+  <section class="hero">
+    <div class="hero-card">
+      <span class="badge-top">MIS XV AÑOS</span>
+      <h1 class="hero-names">Valentina</h1>
+      <p class="hero-date">18 · SEPTIEMBRE · 2027</p>
+      <p class="hero-place">Puebla, Puebla</p>
+      <div class="photo-arch">
+        <img src="img/quinceanera.jpg" alt="Valentina XV Años">
+      </div>
+      <p class="quote-txt">“Hay momentos en la vida que imaginamos, soñamos y esperamos… y hoy ese día ha llegado.”</p>
+    </div>
+  </section>
+
+  <!-- REPRODUCTOR -->
+  <section class="sec soft-sec rv">
+    <span class="sec-tag">MI CANCIÓN</span>
+    <div class="player-box">
+      <button class="sk" id="prev" type="button" aria-label="Reiniciar">⏮</button>
+      <button class="pp paused" id="pp" type="button" aria-label="Reproducir o pausar">
+        <span class="ic-play">▶</span><span class="ic-pause">❚❚</span>
+      </button>
+      <button class="sk" id="next" type="button" aria-label="Adelantar">⏭</button>
+      <div class="bar-wrap"><div class="bar" id="bar"><i id="prog"></i></div></div>
+      <span class="time" id="tcur">0:00</span>
+    </div>
+  </section>
+
+  <!-- PADRES Y PADRINOS -->
+  <section class="sec rv">
+    <span class="sec-tag">CON LA BENDICIÓN DE</span>
+    <h2 class="sec-script">Mis Padres &amp; Padrinos</h2>
+
+    <div class="family-grid">
+      <div class="family-card">
+        <h4>MIS PADRES</h4>
+        <p>Sr. Fernando Castillo<br>Sra. Mariana Domínguez</p>
+      </div>
+      <div class="family-card">
+        <h4>MIS PADRINOS</h4>
+        <p>Sr. Rodrigo Vega<br>Sra. Daniela Ortiz</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALENDARIO Y CUENTA REGRESIVA -->
+  <section class="sec soft-sec rv">
+    <span class="sec-tag">RESERVA LA FECHA</span>
+    <h2 class="sec-script">Faltan</h2>
+    <div class="cal-card" id="cal"></div>
+
+    <div class="cd-row" id="cd">
+      <div class="cd-box"><b id="cd-d">00</b><span>DÍAS</span></div>
+      <div class="cd-box"><b id="cd-h">00</b><span>HORAS</span></div>
+      <div class="cd-box"><b id="cd-m">00</b><span>MIN</span></div>
+      <div class="cd-box"><b id="cd-s">00</b><span>SEG</span></div>
+    </div>
+  </section>
+
+  <!-- UBICACIÓN E ITINERARIO -->
+  <section class="sec rv">
+    <span class="sec-tag">DÓNDE &amp; CUÁNDO</span>
+    <h2 class="sec-script">Celebración</h2>
+
+    <div class="info-card">
+      <span class="mini-kicker">MISA DE ACCIÓN DE GRACIAS · 17:00 HRS</span>
+      <h3>Parroquia de Nuestra Señora del Camino</h3>
+      <p>Vía Atlixcáyotl, San Andrés Cholula, Puebla</p>
+      <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn-main sm">VER UBICACIÓN</a>
+    </div>
+
+    <div class="info-card" style="margin-top:14px">
+      <span class="mini-kicker">RECEPCIÓN &amp; FIESTA · 19:30 HRS</span>
+      <h3>Salón Jardín Las Fuentes</h3>
+      <p>Calzada Zavaleta 3102, Puebla</p>
+      <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn-main sm">VER UBICACIÓN</a>
+    </div>
+
+    <div class="timeline-box">
+      <div class="tl-item"><span>17:00 HRS</span><b>Misa de Acción de Gracias</b></div>
+      <div class="tl-item"><span>19:30 HRS</span><b>Recepción y Bienvenida</b></div>
+      <div class="tl-item"><span>20:30 HRS</span><b>Vals y Brindis</b></div>
+      <div class="tl-item"><span>21:15 HRS</span><b>Cena</b></div>
+      <div class="tl-item"><span>22:30 HRS</span><b>¡A Bailar toda la noche!</b></div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN: MÚSICA QUE NO PUEDE FALTAR + RECOMENDAR CANCIONES -->
+  <section class="sec soft-sec rv">
+    <span class="sec-tag">PLAYLIST DE LA FIESTA</span>
+    <h2 class="sec-script">Música que no puede faltar</h2>
+    <p class="section-lead">¡Queremos que la pista nunca se vacíe! Sugiere esa canción que te hace bailar sin falta.</p>
+
+    <div class="music-suggest-card">
+      <form id="songForm" class="song-form">
+        <input type="text" id="songName" placeholder="Nombre de la canción y artista *" required maxlength="80">
+        <input type="text" id="guestName" placeholder="Tu nombre (opcional)" maxlength="45">
+        <button type="submit" class="btn-main full">AGREGAR A LA PLAYLIST</button>
+      </form>
+
+      <div class="playlist-header">
+        <span>CANCIONES SUGERIDAS</span>
+        <b id="songCount">3</b>
+      </div>
+
+      <ul class="song-list" id="songList">
+        <li>
+          <div><strong>Tití Me Preguntó</strong><span>Bad Bunny</span></div>
+          <em>Sugerida por Sofía</em>
+        </li>
+        <li>
+          <div><strong>17 Años</strong><span>Los Ángeles Azules</span></div>
+          <em>Sugerida por Tía Laura</em>
+        </li>
+        <li>
+          <div><strong>Dança Kuduro</strong><span>Don Omar</span></div>
+          <em>Sugerida por Diego</em>
+        </li>
+      </ul>
+
+      <a href="#" id="sendPlaylistWa" class="wa-mini-link">Enviar mi recomendación directo por WhatsApp →</a>
+    </div>
+  </section>
+
+  <!-- DETALLES -->
+  <section class="sec rv">
+    <span class="sec-tag">DETALLES</span>
+    <h2 class="sec-script">A Considerar</h2>
+
+    <div class="detail-grid">
+      <div class="detail-item">
+        <h4>CÓDIGO DE VESTIMENTA</h4>
+        <p>Formal / Cóctel · Reservamos el color rosa palo y dorado para la quinceañera.</p>
+      </div>
+      <div class="detail-item">
+        <h4>LLUVIA DE SOBRES</h4>
+        <p>Tu compañía es mi mayor alegría. Si deseas darme un obsequio, habrá buzón en la entrada.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONFIRMACIÓN -->
+  <section class="sec accent-sec rv">
+    <span class="sec-tag light">R.S.V.P.</span>
+    <h2 class="sec-script light">Confirma tu Asistencia</h2>
+    <p class="rsvp-desc">Por favor confirma tu asistencia antes del 20 de agosto de 2027.</p>
+    <a href="https://wa.me/520000000000?text=Hola,%20confirmo%20mi%20asistencia%20a%20los%20XV%20a%C3%B1os%20de%20Valentina" target="_blank" rel="noopener" class="btn-inverse">CONFIRMAR POR WHATSAPP</a>
+  </section>
+
+  <footer class="foot">
+    <p>VALENTINA · MIS XV AÑOS · 2027</p>
+  </footer>
+</main>
+
+<div id="ytwrap" aria-hidden="true" style="position:fixed;left:-9999px;top:0;width:220px;height:220px"><div id="yt"></div></div>
+<script src="js/main.js"></script>
+</body>
+</html>
